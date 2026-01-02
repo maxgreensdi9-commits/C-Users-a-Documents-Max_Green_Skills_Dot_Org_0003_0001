@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Max Green Skill Development Organisation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Navigation */
+        nav {
+            background: #2c3e50;
+            color: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav .logo img {
+            height: 50px;
+            width: auto;
+            display: block;
+            border-radius: 5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: 100vh;
+            padding: 3rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* CEO Header */
+        .ceo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #01411C 0%, #0C6839 50%, #ffffff 100%);
+            border-radius: 15px;
+            color: #fff;
+        }
+
+        .ceo-header img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+        }
+
+        .ceo-header h3 {
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .ceo-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Events Section */
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .event-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .event-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #01411C 0%, #0C6839 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #fff;
+        }
+
+        .event-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-info {
+            padding: 1.5rem;
+        }
+
+        .event-date {
+            display: inline-block;
+            background: #01411C;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .event-info p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #01411C;
+            margin: 3rem 0 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #0C6839;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/545699008_1164632362388756_1766609887083236766_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeF_dl2fLu_S_-dMw46sfAR-h2ckTricyP6HZyROuJzI_tMCNhkVbG33UJmmb8_nj-gk2qxtXYUPxgScs2-C4unI&_nc_ohc=1hHJS1z_XSUQ7kNvwH2P2t1&_nc_oc=Adlu0hbsjJwIDCbFvgdvO0ejrjhFoZTIgTwNJG0xhTxvbUpGArt1Gy0A7cXrj3H74z8&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=eYRmHb3a5_T9frosPbT85Q&oh=00_Afq2Oh-Xbdhf7cdxWU_v3FMKsfRwJomgthdeHiAUcbkC3Q&oe=695C7853" alt="Logo">
+                </a>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="Events.html">Events</a></li>
+                <li><a href="OurTeam.html">Our Team</a></li>
+                <li><a href="OurPartners.html">Partners</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="ApplyNow.html">Apply Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- CEO Header -->
+            <div class="ceo-header">
+                <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/607663653_1253042766881048_3131164109097064234_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeELDgxXtTQxsYQwyOZrtHh9t3fp5Vjtj6S3d-nlWO2PpNmH9cumbeP0gNcn-Q-5G5GqMTex2bN_B-kNen0tBX8S&_nc_ohc=V81y2-ryatsQ7kNvwH19k4X&_nc_oc=AdnFmjAS8AOrK6G4XEGyttoP6XBjrnk_wa4INElfUV_HkVb8fvRc9gfaQUbspE2H3zE&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=XLYsFEIQbgvOBzgksZtpwg&oh=00_Afr3k0h_tGjyjfiNbjnUQZRDwrgEupD_AgT_TNPW-yEOvA&oe=695C7EF9" alt="Mr. Munsif Lashari - CEO">
+                <h3>Mr. Munsif Lashari</h3>
+                <p>CEO, Max Green Skill Development Organisation</p>
+            </div>
+
+            <!-- Events Content -->
+            <h1>Events & Activities</h1>
+
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://scontent.fkhi16-2.fna.fbcdn.net/v/t39.30808-6/606338064_4037949153162043_7898027043603674473_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeECnqy7HHhcESPGRyVjy6eGpBJX5qXpbtqkElfmpelu2sohLDK_YcvXFwW2QFn1JjUGyqna4kN_Jb4raWacq-K4&_nc_ohc=4xj5oA_FO-8Q7kNvwHWkJB7&_nc_oc=Adkx3zMjCKiiR5j0Ykn9Il7pf7R_C0-pxG1lbvuq83RBewsn__P0uWLR7VchHrdeH4g&_nc_zt=23&_nc_ht=scontent.fkhi16-2.fna&_nc_gid=9moAuNRWwAPnBjwglilvbA&oh=00_Afo8l_wk2Wvm8UDsV4EaxS0IVx8mTTl2Mu9Q5jSGQVpqSQ&oe=695CF548" alt="Job Fair 2026">
+                    </div>
+                    <div class="event-info">
+                        <span class="event-date">Coming Soon</span>
+                        <h3>Job Fair 2026</h3>
+                        <p>Connecting our trained graduates with potential employers and creating opportunities for dignified livelihoods.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Milestone Achievement Section -->
+            <div style="background: linear-gradient(135deg, #01411C 0%, #0C6839 100%); color: white; padding: 2rem; border-radius: 15px; margin: 2rem 0; text-align: center;">
+                <h2 style="font-size: 1.8rem; margin-bottom: 1rem; color: #fff;">Another Milestone Achieved! 🌟</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">With immense pride and gratitude, Max Green Skill Development Organisation celebrates the successful Contract Signing Ceremony with the Directorate of Literacy & Non-Formal Education, Government of Sindh for Districts Umerkot and Jacobabad.</p>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">This achievement reflects our unwavering commitment to spreading education, building skills, and empowering communities where opportunities matter the most. More than an agreement, this partnership is a promise to uplift lives, strengthen futures, and create lasting change through literacy and learning.</p>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">Together, we move forward with hope, responsibility, and a shared vision of a more educated and empowered Sindh. 🌱📘</p>
+                <p style="font-size: 1.1rem; line-height: 1.8; font-weight: bold;">✨ Every milestone brings us closer to a brighter tomorrow.</p>
+            </div>
+
+            <h2 class="section-title">Recent Events</h2>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://scontent.fkhi16-2.fna.fbcdn.net/v/t39.30808-6/606338064_4037949153162043_7898027043603674473_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeECnqy7HHhcESPGRyVjy6eGpBJX5qXpbtqkElfmpelu2sohLDK_YcvXFwW2QFn1JjUGyqna4kN_Jb4raWacq-K4&_nc_ohc=4xj5oA_FO-8Q7kNvwHWkJB7&_nc_oc=Adkx3zMjCKiiR5j0Ykn9Il7pf7R_C0-pxG1lbvuq83RBewsn__P0uWLR7VchHrdeH4g&_nc_zt=23&_nc_ht=scontent.fkhi16-2.fna&_nc_gid=9moAuNRWwAPnBjwglilvbA&oh=00_Afo8l_wk2Wvm8UDsV4EaxS0IVx8mTTl2Mu9Q5jSGQVpqSQ&oe=695CF548" alt="Digital Skills Workshop">
+                    </div>
+                    <div class="event-info">
+                        <span class="event-date">Phase 12</span>
+                        <h3>Digital Skills Workshop</h3>
+                        <p>Intensive hands-on training sessions equipping students with practical computer skills for modern workplace demands.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/605549678_1254730180045640_4944608038315977061_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGEfYzVDjJ2ykQiyf85CfJ7OsS3_B9lteM6xLf8H2W149WP-1NWeAEktaX-ttoUHbku0SIOKwL8dc3VhrZmhGL5&_nc_ohc=KkhRac5zS9EQ7kNvwGTxcSp&_nc_oc=AdklaQizEyBWJi8OHonhZ0SOdLoKVBik-8_9Xn7JO144gKZ87hj8jRNH_Ck-V59xsLY&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=3AZ6ZFIzujNOI225dcKOYw&oh=00_Afq98BiSiMh6amOFoVhgr1lF6DUXkJZxJZcq-2LezHoc9A&oe=695D19DE" alt="Vocational Training Program">
+                    </div>
+                    <div class="event-info">
+                        <span class="event-date">Phase 12</span>
+                        <h3>Vocational Training Program</h3>
+                        <p>Comprehensive vocational and technical training programs preparing students for successful careers with industry-recognized certifications.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/608511956_4037949339828691_8860848538362742110_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH8aDDZqztyU1argKANRVaIT-nm8ClC0eVP6ebwKULR5fBns4UCbGwkPAPos3jlTKFPTAweNWKjZS9WqCgwAruD&_nc_ohc=BC2dzByoG4AQ7kNvwG-dRNY&_nc_oc=AdkyDecZKY7SUgazdEoQSXzwRo5WGQC90iABteTpcj0wLwbseBg7-1MhPrBWBeMEUuc&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=Yg6pdYneltTp7wugSbhpXA&oh=00_AfoCei9mvfrsfa1dG1SuR642Ifs8OTDypG4sVw8uaYj9Pw&oe=695D132F" alt="Modern Computer Lab Facilities">
+                    </div>
+                    <div class="event-info">
+                        <span class="event-date">Phase 12</span>
+                        <h3>Modern Computer Lab Facilities</h3>
+                        <p>State-of-the-art computer lab facilities providing students with access to latest technology and equipment for comprehensive IT training.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/607450261_4037949433162015_4061361413409965730_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGxMCSNguovarpLJ89S8aKtwZfsuROLlLDBl-y5E4uUsFHhRiCSzazes5PMjnlWGUqc6A2ZAkBDDAp5-MMvQIep&_nc_ohc=cFoICi6z21QQ7kNvwGSaZkI&_nc_oc=AdlZBlDnn6wwidAaX7tHDVzZlGfw1Q4P6uq-ytY8YwouqQV4Isz2pZe91nwNTgSNWQE&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=4sgdmyIRDTDdBlu_Gy0VZw&oh=00_AfrchtxMxHRD4SlEL8IHcFU8N-fawmA3apFO7MqrlyUHdw&oe=695D0150" alt="Comprehensive IT Skills Training">
+                    </div>
+                    <div class="event-info">
+                        <span class="event-date">Phase 12</span>
+                        <h3>Comprehensive IT Skills Training</h3>
+                        <p>Hands-on practical training in computer skills and IT fundamentals at Max Green Skill Development Institute, preparing students for professional careers in the digital economy.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://scontent.fkhi16-2.fna.fbcdn.net/v/t39.30808-6/606338064_4037949153162043_7898027043603674473_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeECnqy7HHhcESPGRyVjy6eGpBJX5qXpbtqkElfmpelu2sohLDK_YcvXFwW2QFn1JjUGyqna4kN_Jb4raWacq-K4&_nc_ohc=4xj5oA_FO-8Q7kNvwHWkJB7&_nc_oc=Adkx3zMjCKiiR5j0Ykn9Il7pf7R_C0-pxG1lbvuq83RBewsn__P0uWLR7VchHrdeH4g&_nc_zt=23&_nc_ht=scontent.fkhi16-2.fna&_nc_gid=9moAuNRWwAPnBjwglilvbA&oh=00_Afo8l_wk2Wvm8UDsV4EaxS0IVx8mTTl2Mu9Q5jSGQVpqSQ&oe=695CF548" alt="Technical Training Session">
+                    </div>
+                    <div class="event-info">
+                        <span class="event-date">2024</span>
+                        <h3>Technical Training Session</h3>
+                        <p>Interactive technical training session at Max Green Skill Development Institute, focusing on practical skills development and hands-on learning experiences for our students.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://scontent.fkhi16-2.fna.fbcdn.net/v/t39.30808-6/606021584_1254729726712352_4399388496648470005_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEXH59MWvFhKCgysLxletdXUMnupJIX3iRQye6kkhfeJOsPgthZEIXVIW2J7QDrkLgDj6aWqk3h36B_xQJAoyHa&_nc_ohc=a8VLgiqWVJYQ7kNvwHHYQhj&_nc_oc=Adlsk4jL_CCXwwaU_L-lwbJV7xWQyyCJEHJIDigAS2cZvNp5fkun5kGI1QkV-0l2k08&_nc_zt=23&_nc_ht=scontent.fkhi16-2.fna&_nc_gid=EU6ErXr_cGW_5OocJkpspQ&oh=00_AfrpDhq2L2bnksZfvw7EXYXfDZYUn11DDUn6H50W4y3ssQ&oe=695D11C7" alt="Classroom-Based Skills Training">
+                    </div>
+                    <div class="event-info">
+                        <span class="event-date">Phase 12</span>
+                        <h3>Classroom-Based Skills Training</h3>
+                        <p>Structured classroom training sessions combining theoretical knowledge with practical application, ensuring comprehensive learning outcomes for all participants at Max Green Skill Development Institute.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://scontent.fkhi16-2.fna.fbcdn.net/v/t39.30808-6/605551197_4037949213162037_4462452872540881453_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH-A_EaZoknjnWihs7LOnQM2LYJuHhLQCLYtgm4eEtAIoRygVA3OQ3pJzugZPMpsoKcPfxoGaS5OokAsxkiK-wG&_nc_ohc=DJylIOkq4icQ7kNvwFHITE1&_nc_oc=Adlh7NaMKNcMxlk2b2rN1h4VslULbHDntd23ji5CQ7c2sGMDG2pgZ199VhPMPyuK6YA&_nc_zt=23&_nc_ht=scontent.fkhi16-2.fna&_nc_gid=c_YSq22euFNndisE51hWuA&oh=00_AfpJJ4CcaK8d5B-o8VMspX7RnumEvyQAaen3m90N-Y20iA&oe=695D07E6" alt="Practical Skills Workshop">
+                    </div>
+                    <div class="event-info">
+                        <span class="event-date">2024</span>
+                        <h3>Practical Skills Workshop</h3>
+                        <p>Intensive practical workshop sessions designed to enhance technical competencies and professional skills, empowering students with industry-ready expertise at Max Green Skill Development Institute.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Also On Section -->
+    <section class="also-on-section" style="background: #f0f0f0; padding: 3rem 2rem; margin-top: 2rem;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto;">
+            <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, #01411C 0%, #0C6839 100%); border-radius: 10px;">
+                <h2 style="color: white; margin-bottom: 1.5rem; font-size: 2rem;">Explore More</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto;">
+                    <a href="about.html" style="color: white; text-decoration: none; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 8px; transition: transform 0.3s, background 0.3s; display: block;">
+                        <h3 style="margin: 0 0 0.5rem; font-size: 1.2rem;">About Us</h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Learn about our mission</p>
+                    </a>
+                    <a href="skills.html" style="color: white; text-decoration: none; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 8px; transition: transform 0.3s, background 0.3s; display: block;">
+                        <h3 style="margin: 0 0 0.5rem; font-size: 1.2rem;">Skills & Training</h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Discover our courses</p>
+                    </a>
+                    <a href="beautician.html" style="color: white; text-decoration: none; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 8px; transition: transform 0.3s, background 0.3s; display: block;">
+                        <h3 style="margin: 0 0 0.5rem; font-size: 1.2rem;">Beautician Courses</h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Professional training</p>
+                    </a>
+                    <a href="gallery.html" style="color: white; text-decoration: none; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 8px; transition: transform 0.3s, background 0.3s; display: block;">
+                        <h3 style="margin: 0 0 0.5rem; font-size: 1.2rem;">Gallery</h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Photo gallery</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Human Rights Awareness Section -->
+    <section style="padding: 4rem 2rem; background: #f8f9fa;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="background: linear-gradient(135deg, #01411C 0%, #0C6839 100%); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center;">
+                    <div style="padding: 3rem;">
+                        <h2 style="color: #fff; font-size: 2rem; margin-bottom: 1.5rem;">Empowering Communities, Upholding Rights!</h2>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">We're thrilled to share that our CEO, <strong>Mr. Munsif Lashari</strong>, participated as a guest in the Human Rights Awareness Program at Sindh Scout Boys Auditorium Karachi!</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">The event was a resounding success, spreading awareness about the importance of human rights and the role we can play in promoting dignity and equality for all.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">We're honored to share that our CEO also met with the Special Assistant to the Chief Minister Sindh for Human Rights, <strong>Mr. Rajvir Singh Sodha</strong>, assistant director anti corruption <strong>Mir Nadir Ali Abro</strong> and others to discuss collaborative efforts in promoting human rights and empowering marginalized communities.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">At Max Green Skill Development Organisation, we're committed to empowering communities and upholding human rights through education, skill development, and inclusive opportunities.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; font-style: italic;">Thank you to the organisers for inviting us to be a part of this impactful event!</p>
+                        <p style="color: #fff; font-size: 0.95rem; margin-top: 1.5rem; opacity: 0.9;">#HumanRightsAwareness #EmpowermentThroughEducation #MaxGreenSkillDevelopmentOrganisation</p>
+                    </div>
+                    <div style="height: 100%; min-height: 500px;">
+                        <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/594861551_1237640475087944_9010552669580978414_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFgzHQV0avVTvb_k6geDLwXSq8e-9d5q2ZKrx7713mrZhxlwOfCyWQvpZjz_oq5sRAH9J0hTxP7Qw9gaKJ5esYh&_nc_ohc=D6GrQ1NYciwQ7kNvwFvJhyL&_nc_oc=Admfj9vlVkTcitgsptUYfcOvc1H1G2n7sHltwQDeK-8HKVEFOi866VYKYjqH8PaHh8c&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=UZMVOVdB4BwARhhJR-dlJA&oh=00_Afo8808zt4G174dWED9Lx1_9VflXBPBdZABpljXk5jw4AQ&oe=695CEBDF" alt="Human Rights Awareness Program" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASP Meeting Section -->
+    <section style="padding: 4rem 2rem; background: #fff;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="background: linear-gradient(135deg, #01411C 0%, #0C6839 100%); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center;">
+                    <div style="height: 100%; min-height: 500px;">
+                        <img src="https://scontent.fkhi16-2.fna.fbcdn.net/v/t39.30808-6/588885430_1236764918508833_6477748858792840192_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeECTRpazz5UJ0RBo2M2NjYTxF6tuqZ3XHbEXq26pndcdk8Dnv53Dvt3x1mrZyT6rq5i8KuhGkhU5JCXnV7R9q0Y&_nc_ohc=cRBJgz7RZkYQ7kNvwFN1Ew5&_nc_oc=AdktLthx1rUKihCM3Hq-CxjVD8XKcuf6eqx6VQJ1reCoGiVuFhsfNCv4lKVXZmxFcsM&_nc_zt=23&_nc_ht=scontent.fkhi16-2.fna&_nc_gid=2XcDGQrsv0EQEPTRFBWuTA&oh=00_AfoBumlbd5CIz8wK6t22MAYBamUiN4QxSilH-yqdzo9dXA&oe=695D1463" alt="ASP Meeting" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 3rem;">
+                        <h2 style="color: #fff; font-size: 2rem; margin-bottom: 1.5rem;">A Meaningful Exchange for a Brighter Tomorrow 🌟</h2>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">Today, CEO Max Green Skill Development Organisation, <strong>Mr. Munsif Lashari</strong>, along with Project Manager, <strong>Mr. Hamza Khalid</strong>, visited the ASP (SPCS), IG Prisons Office Karachi, <strong>Mr. Bilawal Kumbhar</strong>.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">During this warm and insightful meeting, the Max Green team shared details about their ongoing <strong>Accelerated Learning Program (Non-Formal Education)</strong> being implemented in District Tharparkar and Umerkot. They highlighted how the initiative is opening doors of education for out-of-school children, fostering hope, and transforming communities.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">✨ Mr. Bilawal Kumbhar appreciated and acknowledged the commendable efforts of Max Green Skill Development Organisation, recognizing its commitment to uplifting disadvantaged areas through education.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">Moments like these strengthen the mission, deepen partnerships, and inspire us to continue serving with dedication and purpose. ❤️📘</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; font-weight: 600;">Together, we move towards a more educated and empowered Sindh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Venus TV Morning Show Section -->
+    <section style="padding: 4rem 2rem; background: #f8f9fa;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="background: linear-gradient(135deg, #01411C 0%, #0C6839 100%); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center;">
+                    <div style="padding: 3rem;">
+                        <h2 style="color: #fff; font-size: 2rem; margin-bottom: 1.5rem;">Proud Moments for Max Green Skill Development Organisation 🌟</h2>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">Today, CEO <strong>Mr. Munsif Lashari</strong>, along with Project Manager <strong>Mr. Hamza Khalid</strong>, had the privilege to participate in the Morning Show on <strong>Venus TV</strong>, hosted by the talented <strong>Mansoor Sahir</strong> and <strong>Nida Sheikh</strong>.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">The special programme, dedicated to celebrating the rich and vibrant <strong>Culture Day of Sindh</strong>, became even more meaningful as the representatives of Max Green Skill Development Organisation highlighted the organisation's ongoing efforts in transforming education in rural Sindh. 📘✨</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">During the show, they shared the inspiring journey of implementing the <strong>Non-Formal Education Accelerated Learning Program</strong> under the supervision of Directorate of literacy and non-formal education Government of Sindh across District Tharparkar and Umerkot—a mission dedicated to empowering out-of-school children, uplifting communities, and opening doors to brighter futures.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; font-weight: 600;">Their participation not only celebrated cultural pride but also showcased Max Green's unwavering commitment to education and community empowerment.</p>
+                    </div>
+                    <div style="height: 100%; min-height: 500px;">
+                        <img src="https://scontent.fkhi16-2.fna.fbcdn.net/v/t39.30808-6/590520093_1236764385175553_6980845486286718135_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEX70d6uBfqbmxbwCyJMZGcyWid24oN0HzJaJ3big3QfOoIcWn3YjHf9V6aGeln6-Mokv_J-Esxd-8K8sjZVZhR&_nc_ohc=lzlQs7zNWpwQ7kNvwHXLHS0&_nc_oc=AdmwCcnnA5XNLh2yHPfP4FJsVvZZ3YYLqqqhXV-hOGBqy1UOxz5r1ShCgvq78rhqtQE&_nc_zt=23&_nc_ht=scontent.fkhi16-2.fna&_nc_gid=cHU7M8KHvvmB0aR2y1lwpA&oh=00_AfozgeYm9HTSxaqKSesrp1KZ2i0oiTGDIhjqZZVbFRyd8A&oe=695D1CE0" alt="Venus TV Morning Show" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AIG Prisons Meeting Section -->
+    <section style="padding: 4rem 2rem; background: #fff;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="background: linear-gradient(135deg, #01411C 0%, #0C6839 100%); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center;">
+                    <div style="height: 100%; min-height: 500px;">
+                        <img src="https://scontent.fkhi16-2.fna.fbcdn.net/v/t39.30808-6/594078404_1236764135175578_4437553387884452430_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEPGN3u8OZOSzb64MNBwdmfaxil2gcx1sZrGKXaBzHWxk817M_3PyoOrXbruGVH9zIctnmOrZAvrBHIijx5BHzr&_nc_ohc=g6DgffQj1AwQ7kNvwGBcD0j&_nc_oc=AdnLygwZ3rvz8L536_hoxlMiTi0qM1Gt85eS-WTzCxx7SjQsQJXZlCROUyxBoyMTq8k&_nc_zt=23&_nc_ht=scontent.fkhi16-2.fna&_nc_gid=SeYomy7TjaVuXmOOd7YQrA&oh=00_AfpraeM2NQqPrUCxJgof5WeZZwUCQG2hkKH39Wv4pxcGyA&oe=695CFAFF" alt="AIG Prisons Meeting" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 3rem;">
+                        <h2 style="color: #fff; font-size: 2rem; margin-bottom: 1.5rem;">A Moment of Respect & Warm Wishes ✨</h2>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">Today, CEO Max Green Skill Development Organisation, <strong>Mr. Munsif Lashari</strong>, along with Project Manager, <strong>Mr. Hamza Khalid</strong>, had the honor of meeting Assistant Inspector General Prisons, <strong>Mr. Shahab Siddiqui</strong> at IG Prisons Office Karachi.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">During this warm and heartfelt meeting, they congratulated Mr. Shahab Siddiqui on the blessed completion of his Umrah pilgrimage. As a gesture of love and respect, a traditional <strong>Sindhi Loongi</strong> was presented to him — symbolizing the colours, culture, and pride of Sindh.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">Such moments remind us of the strength of our traditions and the beauty of sharing joy with one another. ❤️</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; font-weight: 600;">Max Green Skill Development Organisation remains committed to building relationships rooted in respect, culture, and community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contract Signing Ceremony Section -->
+    <section style="padding: 4rem 2rem; background: #f8f9fa;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="background: linear-gradient(135deg, #01411C 0%, #0C6839 100%); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center;">
+                    <div style="padding: 3rem;">
+                        <h2 style="color: #fff; font-size: 2rem; margin-bottom: 1.5rem;">Another Milestone Achieved! 🌟</h2>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">With immense pride and gratitude, Max Green Skill Development Organisation celebrates the successful <strong>Contract Signing Ceremony</strong> with the <strong>Directorate of Literacy & Non-Formal Education, Government of Sindh</strong> for Districts <strong>Umerkot</strong> and <strong>Jacobabad</strong>.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">This achievement reflects our unwavering commitment to spreading education, building skills, and empowering communities where opportunities matter the most. More than an agreement, this partnership is a promise to uplift lives, strengthen futures, and create lasting change through literacy and learning.</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">Together, we move forward with hope, responsibility, and a shared vision of a more educated and empowered Sindh. 🌱📘</p>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; font-weight: 600;">✨ Every milestone brings us closer to a brighter tomorrow.</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 5px; height: 100%; min-height: 600px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; flex: 1;">
+                            <div style="height: 100%;">
+                                <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/605746103_1254729443379047_3922583529641762698_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFy8ljqeWe65sfQZ5EAhQR2sNJo6r7gAOmw0mjqvuAA6drL6gsVMyGDh5PNQTHw5TytReEsCQ1kaOupR4LdoTex&_nc_ohc=VP08gGpIoBkQ7kNvwGvQ5sy&_nc_oc=AdmZq7XEEMU5V9tmHWa8269WzcA1PkLM7OLbD6E2DrOxyZvGmEzWLuQQgno8d_fWvAo&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=Y4bL3lvX4Dlb2J8jlYY72g&oh=00_AfrEiIf6nyLrsqfg3bO2l55u60B_Vc9gZxQcnElOyQOeeQ&oe=695CFB47" alt="Contract Signing Ceremony" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div style="height: 100%;">
+                                <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/606023211_1254729696712355_7276713317567607649_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeExQLtFN-OWjYZmlKhJwPU8VeYVg35fVUlV5hWDfl9VSRTgTKtgT6YwxWM_uwJFFU3nsDlDfM6EzL3DR_nJ8Vx-&_nc_ohc=SlbH8Sshur0Q7kNvwFs3P9T&_nc_oc=Adk_r8dvD7I6ge4N5ab8q2CMe5FB7eRaG3peOuZ_dlao1IqGRWhW4ROa_vCtk5Mm09Q&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=Hgw9XJk5dWS4fDNIkhVHkA&oh=00_AfqP4zaqF0XatR8aK6rkMlzpSEfvoUyd_rgq9Ga5zZfphQ&oe=695D0BB1" alt="Contract Signing Ceremony" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div style="height: 100%;">
+                                <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/604529500_1254729513379040_7082808931838074943_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGtJ9kDgU_NN1Ui4nzWTYnPWPXv4fpFpBtY9e_h-kWkG5fJNbNBTKdokFi7nDOgkjOxbRmE2Um6LYZr781bDQIP&_nc_ohc=pw4zOCDgntgQ7kNvwEeE9je&_nc_oc=Adm9OWxQhUICYJMcf9oGRnndrxgcXvMWjHKzUbYd1Dl4YTTXWlhxTwWPDkj8ecLXLSo&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=WiKJbC9Evbf2TUsAXHsQvQ&oh=00_AfoeaK-Ty9-aUYj3TJjm1CIGp2MHkCDjJ7r4XaoqkKwbig&oe=695CF3CB" alt="Contract Signing Ceremony" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; flex: 1;">
+                            <div style="height: 100%;">
+                                <img src="https://scontent.fkhi16-2.fna.fbcdn.net/v/t39.30808-6/606021584_1254729726712352_4399388496648470005_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEXH59MWvFhKCgysLxletdXUMnupJIX3iRQye6kkhfeJOsPgthZEIXVIW2J7QDrkLgDj6aWqk3h36B_xQJAoyHa&_nc_ohc=a8VLgiqWVJYQ7kNvwHHYQhj&_nc_oc=Adlsk4jL_CCXwwaU_L-lwbJV7xWQyyCJEHJIDigAS2cZvNp5fkun5kGI1QkV-0l2k08&_nc_zt=23&_nc_ht=scontent.fkhi16-2.fna&_nc_gid=GhaGg2BBB-w6LuM3G2IjwA&oh=00_AfrCgefePZ-269XFUULxjc5cyz1nLv8txaf0-mdIjINgdA&oe=695D11C7" alt="Contract Signing Ceremony" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div style="height: 100%;">
+                                <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/605717279_1254729520045706_1802474824600235673_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeE01hSqLPerfLRaQw7jsGesG1uqMI6_zJgbW6owjr_MmOh1SOTlBaxwdBxPMMIoqh2H5Rpq932e4qWYJqgwB4sc&_nc_ohc=zqlwe4g1zFUQ7kNvwGTPPfR&_nc_oc=AdmVyZoq7YqYoSlkElRGaP3lmBDSKr1ab_FbLDzf-Xr3THIVb3drg4tAsEeD8kNccbU&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=faBVmOZ0UGT_rwXb5jv3DQ&oh=00_Afqw-HpnfQaajwRD84_-kZRHBXXH_I48_UWM6R_omCKkpg&oe=695D212E" alt="Contract Signing Ceremony" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div style="height: 100%;">
+                                <img src="https://scontent.fkhi16-1.fna.fbcdn.net/v/t39.30808-6/608503971_1254729623379029_7727056367796227668_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGnh_POCDQFXdBKmFlLm3LzsJOwiazO2gewk7CJrM7aB31k-tpdYU71hLRvUbqeCpDE8YHSpKKERnBaoseVCL-f&_nc_ohc=VnQ0rRq4xi8Q7kNvwH4lLYG&_nc_oc=AdkSHdMPsE-O_DoUhJ6I0Du4WU9KKRfRYYnHHsjR4V7mX5gpBnGX9RbSt3ENZFpy224&_nc_zt=23&_nc_ht=scontent.fkhi16-1.fna&_nc_gid=tjNvKB4mtKWsyLxplp2WWQ&oh=00_Afq9t7GyLKxAErgGoD0UkxtXZ7paRH4rc_OEHXVanmYqdg&oe=695CEE51" alt="Contract Signing Ceremony" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Year 2026 Message Section -->
+    <section style="padding: 4rem 2rem; background: linear-gradient(135deg, #01411C 0%, #0C6839 50%, #ffffff 100%); position: relative;">
+        <div style="max-width: 1000px; margin: 0 auto; text-align: center; color: #fff; position: relative; z-index: 1;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">✨ New Year 2026 | Max Green Skill Development Organisation ✨</h2>
+            <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem; opacity: 0.95;">As the dawn of 2026 unfolds, we welcome a year filled with new hopes, new dreams, and new opportunities 🌱</p>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 10px; backdrop-filter: blur(10px);">At Max Green Skill Development Organisation, this new year is not just a change of date — it is a renewed commitment to empower youth, uplift communities, and build a skilled, confident, and self-reliant Pakistan 🇵🇰</p>
+            <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px; margin: 2rem 0; text-align: left; backdrop-filter: blur(10px);">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; text-align: center;">💚 In 2026, we pledge to:</h3>
+                <ul style="list-style: none; padding: 0; font-size: 1.1rem; line-height: 2;">
+                    <li style="margin-bottom: 0.8rem;">• Create more opportunities for skill development</li>
+                    <li style="margin-bottom: 0.8rem;">• Transform potential into progress</li>
+                    <li style="margin-bottom: 0.8rem;">• Turn dreams into sustainable careers</li>
+                    <li style="margin-bottom: 0.8rem;">• Serve with honesty, passion, and purpose</li>
+                </ul>
+                <p style="margin-top: 1.5rem; font-style: italic; font-size: 1.05rem;">Every skill learned is a step toward dignity.<br>Every trained hand is a step toward a brighter future.</p>
+            </div>
+            <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.2); border-radius: 10px; backdrop-filter: blur(10px);">
+                <p style="font-size: 1.2rem; margin-bottom: 1rem;">🌟 May 2026 bring growth, success, peace, and prosperity for all.</p>
+                <p style="font-size: 1.1rem;">Together, let's shape a future where skills lead to success and hope leads to change.</p>
+            </div>
+            <h3 style="font-size: 2rem; margin: 2rem 0; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">✨ Happy New Year 2026! ✨</h3>
+            <div style="border-top: 2px solid rgba(255,255,255,0.3); padding-top: 1.5rem; margin-top: 2rem;">
+                <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem;">Max Green Skill Development Organisation</p>
+                <p style="font-size: 1rem; opacity: 0.9;">Empowering Skills | Transforming Lives | Building Futures</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: left; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: #fff; font-size: 1.3rem;">Max Green</h3>
+                    <h4 style="margin-bottom: 0.5rem; color: #fff;">Skill Development Organization</h4>
+                    <p style="line-height: 1.8; font-size: 0.95rem;">Established in 2010, MGSDO is dedicated to empowering communities through education, skill development, and social welfare initiatives across Pakistan.</p>
+                    <div style="margin-top: 1rem;">
+                        <p style="margin-bottom: 0.5rem;"><strong>Registered & Certified With:</strong></p>
+                        <p style="font-size: 0.9rem; line-height: 1.6;">STEVTA (2015) • Trade Testing Board (2015)<br>ACCP (2019) • FBR (2015) • SRB (2024)</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: #fff;">Address</h3>
+                    <p style="line-height: 1.8;">
+                        Shaheed Makhdoom Bilawal Society<br>
+                        Near Sachal Goth & Safoora Chowrangi<br>
+                        Ghazi Goth, Karachi, 75300<br>
+                        Sindh, Pakistan
+                    </p>
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem; color: #fff;">Office Hours</h4>
+                        <p>Monday – Saturday<br>8:00 AM – 2:00 PM</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: #fff;">Contact</h3>
+                    <p style="margin-bottom: 1rem;"><strong>Sir Munsif Lashari</strong></p>
+                    <p style="line-height: 1.8;">
+                        📞 <a href="tel:+923333900728" style="color: #fff; text-decoration: none;">+92 333 3900728</a><br>
+                        📞 <a href="tel:+923703926106" style="color: #fff; text-decoration: none;">+92 370 3926106</a>
+                    </p>
+                    <div style="margin-top: 1.5rem;">
+                        <p style="margin-bottom: 0.5rem;"><strong>Email</strong></p>
+                        <p style="line-height: 1.6;">
+                            <a href="mailto:maxgreensdi9@gmail.com" style="color: #fff; text-decoration: none;">maxgreensdi9@gmail.com</a><br>
+                            <a href="mailto:info@maxgreenskills.org" style="color: #fff; text-decoration: none;">info@maxgreenskills.org</a>
+                        </p>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: #fff;">Making Professional Websites</h3>
+                    <p style="margin-bottom: 0.5rem;"><strong>Contact: Junaid Ul Haque Sheikh</strong></p>
+                    <p style="line-height: 1.8; font-size: 0.9rem;">
+                        <a href="https://wa.me/923359033554" style="color: #fff; text-decoration: none; display: block;">📱 +92 335 9033554</a>
+                        <a href="https://wa.me/923343046525" style="color: #fff; text-decoration: none; display: block;">📱 +92 334 3046525</a>
+                        <a href="https://wa.me/923323605926" style="color: #fff; text-decoration: none; display: block;">📱 +92 332 3605926</a>
+                        <a href="https://wa.me/923320213589" style="color: #fff; text-decoration: none; display: block;">📱 +92 332 0213589</a>
+                        <a href="https://wa.me/923372135310" style="color: #fff; text-decoration: none; display: block;">📱 +92 337 2135310</a>
+                        <a href="https://wa.me/923368068664" style="color: #fff; text-decoration: none; display: block;">📱 +92 336 8068664</a>
+                    </p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.5rem; text-align: center;">
+                <p style="margin-bottom: 0.5rem;">&copy; 2026 Max Green Skill Development Organization (MGSDO). All Rights Reserved.</p>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Powered by Junaid Ul Haque Sheikh - MERN Full Stack Developer</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
